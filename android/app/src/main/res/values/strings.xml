@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Placeholder name. Change it here (and applicationId in app/build.gradle.kts) to rename the game. -->
+    <string name="app_name">Ludo</string>
+    <string name="tagline">Roll. Race. Win!</string>
+</resources>
