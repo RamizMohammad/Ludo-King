@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Game Mode Selection — Ludo Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#356AE6',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-tint': '#EEF0FF',
+        'royal-blue-deep': '#003EA6',
+        'vibrant-red': '#F04452',
+        'on-vibrant-red': '#410008',
+        'vibrant-red-tint': '#FFEDEC',
+        'vibrant-red-deep': '#BA1830',
+        'sunshine-yellow': '#FFCA42',
+        'on-sunshine-yellow': '#251A00',
+        'sunshine-yellow-tint': '#FFEFD2',
+        'sunshine-yellow-deep': '#775A00',
+        'emerald-green': '#22B879',
+        'on-emerald-green': '#002111',
+        'emerald-green-tint': '#C0FFD7',
+        'emerald-green-deep': '#006D44',
+        'deep-navy': '#171D35',
+        'on-deep-navy': '#FFFFFF',
+        'app-bg': '#F5F6FC',
+        'light-primary': '#1555D1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174A',
+        'light-secondary': '#BA1830',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD9',
+        'light-on-secondary-container': '#410008',
+        'light-tertiary': '#967200',
+        'light-on-tertiary': '#070707',
+        'light-tertiary-container': '#FFDF9A',
+        'light-on-tertiary-container': '#251A00',
+        'light-success': '#006D44',
+        'light-on-success': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#F5F6FC',
+        'light-on-surface': '#171D35',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF0FF',
+        'light-surface-container': '#E6E9F8',
+        'light-surface-container-high': '#DDE1FF',
+        'light-on-surface-variant': '#434654',
+        'light-outline': '#737685',
+        'light-outline-variant': '#C3C6D6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'dice-roll': '360ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'dice-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'dice-roll': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-gutter-md pt-gutter-md pb-gutter-sm flex items-center justify-between bg-light-surface sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Configure Match</h1>
+      </div>
+      <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-sunshine-yellow-tint border border-sunshine-yellow shadow-sm">
+        <span class="material-symbols-outlined text-sunshine-yellow-deep text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+        <span class="font-mono text-mono-md text-on-sunshine-yellow tabular-nums" data-design-text-token="mono-md">12,450</span>
+      </div>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md pt-gutter-xs">
+
+      <!-- Player Count (2, 3, 4 Players) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Number of Players</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm" id="player-count-group">
+          <button type="button" onclick="selectChip(&#39;player&#39;, this)" class="player-opt rounded-lg bg-light-surface-container-lowest border border-light-outline-variant border-b-4 p-gutter-sm flex flex-col items-center gap-1 shadow-sm">
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">2P</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">1 vs 1</span>
+          </button>
+          <button type="button" onclick="selectChip(&#39;player&#39;, this)" class="player-opt rounded-lg bg-light-surface-container-lowest border border-light-outline-variant border-b-4 p-gutter-sm flex flex-col items-center gap-1 shadow-sm">
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">3P</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">3-Way</span>
+          </button>
+          <button type="button" onclick="selectChip(&#39;player&#39;, this)" class="player-opt rounded-lg bg-light-primary-container border-2 border-light-primary border-b-4 p-gutter-sm flex flex-col items-center gap-1 shadow-sm">
+            <span class="font-headline text-headline-md text-light-on-primary-container tabular-nums" data-design-text-token="headline-md">4P</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Full Table</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Game Ruleset (Classic, Quick, Master) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Game Mode</h2>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <!-- Classic Mode (Active) -->
+          <div role="button" tabindex="0" class="rounded-lg bg-light-primary-container border-2 border-light-primary border-b-4 p-gutter-md flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-royal-blue text-on-royal-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">casino</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Classic Mode</h3>
+                <p class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Traditional Ludo rules • All 4 tokens home</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </div>
+
+          <!-- Quick Mode -->
+          <div role="button" tabindex="0" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant border-b-4 p-gutter-md flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-sunshine-yellow-tint text-sunshine-yellow-deep flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quick Mode</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Only 1 token to finish • 5-min sprint</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline-variant text-headline-md" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+
+          <!-- Master Mode -->
+          <div role="button" tabindex="0" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant border-b-4 p-gutter-md flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-vibrant-red-tint text-vibrant-red-deep flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">crown</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Master Mode</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Paired tokens &amp; capture required to enter home</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-outline-variant text-headline-md" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tokens & Bot Difficulty -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tokens</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" class="py-2 rounded-md bg-light-surface-container text-light-on-surface-variant font-label text-label-lg" data-design-text-token="label-lg">2</button>
+            <button type="button" class="py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">4</button>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bot Level</span>
+          <div class="grid grid-cols-3 gap-1">
+            <button type="button" class="py-2 rounded-md bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Easy</button>
+            <button type="button" class="py-2 rounded-md bg-emerald-green text-on-emerald-green font-label text-label-sm" data-design-text-token="label-sm">Med</button>
+            <button type="button" class="py-2 rounded-md bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Pro</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Entry Coins Selector -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Entry Coins</h2>
+          <span class="font-label text-label-sm text-emerald-green-deep tabular-nums" data-design-text-token="label-sm">Prize Pool: 2,000 Coins</span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-xs">
+          <button type="button" class="py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">100</button>
+          <button type="button" class="py-2.5 rounded-md bg-sunshine-yellow border-2 border-sunshine-yellow-deep font-mono text-mono-md text-on-sunshine-yellow tabular-nums shadow-sm" data-design-text-token="mono-md">500</button>
+          <button type="button" class="py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">2.5K</button>
+          <button type="button" class="py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">10K</button>
+        </div>
+      </section>
+
+      <!-- Start Match CTA -->
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary border-b-4 border-royal-blue-deep font-label text-label-lg shadow-md active:translate-y-0.5 transition-transform">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+        <span data-design-text-token="label-lg">Start Match • 500 Coins</span>
+      </button>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-2 grid grid-cols-5 items-center z-30 shadow-lg">
+      <a href="#home" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#play" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-light-primary-container text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">casino</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Play</span>
+      </a>
+      <a href="#friends" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Friends</span>
+      </a>
+      <a href="#leaderboard" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ranks</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

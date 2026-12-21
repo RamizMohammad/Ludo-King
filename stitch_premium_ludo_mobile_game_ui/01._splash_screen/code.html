@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Splash Screen — Ludo Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#356AE6',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-tint': '#EEF0FF',
+        'royal-blue-deep': '#003EA6',
+        'vibrant-red': '#F04452',
+        'on-vibrant-red': '#410008',
+        'vibrant-red-tint': '#FFEDEC',
+        'vibrant-red-deep': '#BA1830',
+        'sunshine-yellow': '#FFCA42',
+        'on-sunshine-yellow': '#251A00',
+        'sunshine-yellow-tint': '#FFEFD2',
+        'sunshine-yellow-deep': '#775A00',
+        'emerald-green': '#22B879',
+        'on-emerald-green': '#002111',
+        'emerald-green-tint': '#C0FFD7',
+        'emerald-green-deep': '#006D44',
+        'deep-navy': '#171D35',
+        'on-deep-navy': '#FFFFFF',
+        'app-bg': '#F5F6FC',
+        'light-primary': '#1555D1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174A',
+        'light-secondary': '#BA1830',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD9',
+        'light-on-secondary-container': '#410008',
+        'light-tertiary': '#967200',
+        'light-on-tertiary': '#070707',
+        'light-tertiary-container': '#FFDF9A',
+        'light-on-tertiary-container': '#251A00',
+        'light-success': '#006D44',
+        'light-on-success': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#F5F6FC',
+        'light-on-surface': '#171D35',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF0FF',
+        'light-surface-container': '#E6E9F8',
+        'light-surface-container-high': '#DDE1FF',
+        'light-on-surface-variant': '#434654',
+        'light-outline': '#737685',
+        'light-outline-variant': '#C3C6D6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'dice-roll': '360ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'dice-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'dice-roll': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(-2deg); } }
+    @keyframes floatReverse { 0%, 100% { transform: translateY(0px) rotate(8deg); } 50% { transform: translateY(8px) rotate(12deg); } }
+    .animate-float-slow { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 3.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-deep-navy text-on-deep-navy font-body">
+  <main class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-blue via-royal-blue-deep to-deep-navy relative overflow-hidden flex flex-col items-center justify-between px-gutter-lg py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Decorative floating 4-color Ludo tokens -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="absolute top-12 left-6 w-12 h-12 rounded-full bg-vibrant-red border-4 border-light-surface-container-lowest shadow-xl opacity-90 animate-float-slow flex items-center justify-center">
+        <div class="w-4 h-4 rounded-full bg-light-surface-container-lowest/40"></div>
+      </div>
+      <div class="absolute top-24 right-8 w-10 h-10 rounded-full bg-emerald-green border-4 border-light-surface-container-lowest shadow-xl opacity-90 animate-float-reverse flex items-center justify-center">
+        <div class="w-3 h-3 rounded-full bg-light-surface-container-lowest/40"></div>
+      </div>
+      <div class="absolute bottom-36 left-8 w-10 h-10 rounded-full bg-sunshine-yellow border-4 border-light-surface-container-lowest shadow-xl opacity-90 animate-float-reverse flex items-center justify-center">
+        <div class="w-3 h-3 rounded-full bg-light-surface-container-lowest/50"></div>
+      </div>
+      <div class="absolute bottom-44 right-6 w-14 h-14 rounded-full bg-royal-blue border-4 border-light-surface-container-lowest shadow-xl opacity-90 animate-float-slow flex items-center justify-center">
+        <div class="w-5 h-5 rounded-full bg-light-surface-container-lowest/40"></div>
+      </div>
+    </div>
+
+    <!-- Top version pill -->
+    <div class="relative z-10 w-full flex justify-center pt-gutter-sm">
+      <span class="px-gutter-md py-1 rounded-full bg-deep-navy/40 border border-light-surface-container-lowest/20 font-label text-label-sm text-on-deep-navy tracking-wider" data-design-text-token="label-sm">
+        SEASON 4 • WORLD TOUR
+      </span>
+    </div>
+
+    <!-- Center Brand Mark + 3D Dice -->
+    <section class="relative z-10 flex flex-col items-center text-center gap-gutter-lg my-auto">
+      <!-- 3D-inspired Ludo Emblem -->
+      <div class="relative flex items-center justify-center">
+        <!-- 4-Quadrant Mini Board Badge -->
+        <div class="w-36 h-36 rounded-xl bg-light-surface-container-lowest p-2 shadow-2xl border-b-4 border-light-outline-variant grid grid-cols-2 grid-rows-2 gap-1.5 rotate-3">
+          <div class="rounded-md bg-vibrant-red flex items-center justify-center">
+            <div class="w-5 h-5 rounded-full bg-light-surface-container-lowest/90 shadow-inner"></div>
+          </div>
+          <div class="rounded-md bg-emerald-green flex items-center justify-center">
+            <div class="w-5 h-5 rounded-full bg-light-surface-container-lowest/90 shadow-inner"></div>
+          </div>
+          <div class="rounded-md bg-royal-blue flex items-center justify-center">
+            <div class="w-5 h-5 rounded-full bg-light-surface-container-lowest/90 shadow-inner"></div>
+          </div>
+          <div class="rounded-md bg-sunshine-yellow flex items-center justify-center">
+            <div class="w-5 h-5 rounded-full bg-light-surface-container-lowest/90 shadow-inner"></div>
+          </div>
+        </div>
+
+        <!-- Overlapping 3D Dice (6) -->
+        <div class="absolute -bottom-4 -right-5 w-16 h-16 rounded-md bg-light-surface-container-lowest border-b-4 border-light-outline-variant shadow-2xl -rotate-12 p-2.5 grid grid-cols-2 grid-rows-3 gap-1 place-items-center">
+          <span class="w-2.5 h-2.5 rounded-full bg-vibrant-red"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-vibrant-red"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-vibrant-red"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-vibrant-red"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-vibrant-red"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-vibrant-red"></span>
+        </div>
+
+        <!-- Crown Accent -->
+        <div class="absolute -top-5 -left-3 w-11 h-11 rounded-full bg-sunshine-yellow border-b-4 border-sunshine-yellow-deep shadow-lg -rotate-12 flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-sunshine-yellow text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">crown</span>
+        </div>
+      </div>
+
+      <!-- Wordmark & Tagline -->
+      <div class="flex flex-col items-center gap-gutter-xs mt-gutter-sm">
+        <h1 class="font-display text-display-lg text-on-deep-navy tracking-wide drop-shadow" data-design-text-token="display-lg">
+          LUDO CLUB
+        </h1>
+        <p class="font-headline text-title-lg text-sunshine-yellow tracking-wide" data-design-text-token="title-lg">
+          Roll. Race. Win!
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Loading Progress -->
+    <footer class="relative z-10 w-full flex flex-col items-center gap-gutter-sm pb-gutter-md">
+      <div class="w-64 h-3 rounded-full bg-deep-navy/60 border border-light-surface-container-lowest/20 p-0.5 overflow-hidden">
+        <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-sunshine-yellow via-emerald-green to-vibrant-red"></div>
+      </div>
+      <p class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">
+        Shuffling dice &amp; setting up board...
+      </p>
+    </footer>
+
+  </main>
+
+
+</body></html>

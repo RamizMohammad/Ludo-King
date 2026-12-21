@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Leaderboard — Ludo Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#356AE6',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-tint': '#EEF0FF',
+        'royal-blue-deep': '#003EA6',
+        'vibrant-red': '#F04452',
+        'on-vibrant-red': '#410008',
+        'vibrant-red-tint': '#FFEDEC',
+        'vibrant-red-deep': '#BA1830',
+        'sunshine-yellow': '#FFCA42',
+        'on-sunshine-yellow': '#251A00',
+        'sunshine-yellow-tint': '#FFEFD2',
+        'sunshine-yellow-deep': '#775A00',
+        'emerald-green': '#22B879',
+        'on-emerald-green': '#002111',
+        'emerald-green-tint': '#C0FFD7',
+        'emerald-green-deep': '#006D44',
+        'deep-navy': '#171D35',
+        'on-deep-navy': '#FFFFFF',
+        'app-bg': '#F5F6FC',
+        'light-primary': '#1555D1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174A',
+        'light-secondary': '#BA1830',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD9',
+        'light-on-secondary-container': '#410008',
+        'light-tertiary': '#967200',
+        'light-on-tertiary': '#070707',
+        'light-tertiary-container': '#FFDF9A',
+        'light-on-tertiary-container': '#251A00',
+        'light-success': '#006D44',
+        'light-on-success': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#F5F6FC',
+        'light-on-surface': '#171D35',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF0FF',
+        'light-surface-container': '#E6E9F8',
+        'light-surface-container-high': '#DDE1FF',
+        'light-on-surface-variant': '#434654',
+        'light-outline': '#737685',
+        'light-outline-variant': '#C3C6D6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'dice-roll': '360ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'dice-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'dice-roll': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header & Filter Tabs -->
+    <header class="px-gutter-md pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm bg-light-surface sticky top-0 z-20">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Leaderboard</h1>
+        <span class="px-2.5 py-1 rounded-full bg-sunshine-yellow-tint text-sunshine-yellow-deep font-label text-label-sm" data-design-text-token="label-sm">Season 4</span>
+      </div>
+
+      <!-- Global / Friends / Weekly / Monthly -->
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-lg bg-light-surface-container">
+        <button type="button" class="py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Global</button>
+        <button type="button" class="py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Friends</button>
+        <button type="button" class="py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Weekly</button>
+        <button type="button" class="py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Monthly</button>
+      </div>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md pt-gutter-xs">
+
+      <!-- Top 3 Podium -->
+      <section class="rounded-xl bg-gradient-to-b from-royal-blue to-deep-navy text-on-deep-navy p-gutter-md shadow-lg grid grid-cols-3 items-end gap-gutter-xs pt-gutter-lg">
+        <!-- 2nd Place -->
+        <div class="flex flex-col items-center text-center gap-1">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3hhUQa3SbvQSQvHgJvAvm3BfGOCEFo2wuRUR41O2rujE8sLNDGPl2nlig_RB1G5R5Oo_MTYq4ylSdh0B5FvV2lgmLI1Nn2iWeBL0XiN9RXbqYpxJlUIWsQU_25fk3dTUJ1jA0gCoJMIEQHYVe7T_0WTZwy-RvOMlPQuMqhGyl9PYikZsjytbpX5zaK6jxUkOfrKQO038V14-YC5M9r1SdM0sWbopHQjFqMVWgaQflhCNo8w" alt="Maya Lin" class="w-14 h-14 rounded-full border-4 border-light-surface-container object-cover">
+            <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-light-surface-container text-deep-navy font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#2</span>
+          </div>
+          <p class="font-title text-label-lg text-on-deep-navy truncate w-full mt-1" data-design-text-token="label-lg">Maya Lin</p>
+          <p class="font-mono text-label-sm text-light-primary-container tabular-nums" data-design-text-token="label-sm">4,820 pts</p>
+        </div>
+
+        <!-- 1st Place -->
+        <div class="flex flex-col items-center text-center gap-1 -mt-4">
+          <span class="material-symbols-outlined text-sunshine-yellow text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8Vis6-rXJL46VZEY2Aqatlr7N0R3pftLuV_gK6qednuz1ZpKOMjcZdJHSA7J1ZeEb50MeqgiH_hfdtfFLJP5fOZLZfM58dxlVqVVF51UbN1AbXMizXI3vH3nPgR8s1ChtT13lioeqVrZnX-tR5wFNJYU_OIjOqRuqAyatogxEYeOwK09xB-fnR9OW5fOZENEt0QhgO4KfbA26rjr0HrfR8SIlzjk0XnSb9F_mz3kk-GBFUDk" alt="Zara Blaze" class="w-18 h-18 w-16 h-16 rounded-full border-4 border-sunshine-yellow object-cover shadow-xl">
+            <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-2 rounded-full bg-sunshine-yellow text-on-sunshine-yellow font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#1</span>
+          </div>
+          <p class="font-title text-title-md text-sunshine-yellow truncate w-full mt-1" data-design-text-token="title-md">Zara Blaze</p>
+          <p class="font-mono text-label-sm text-on-deep-navy tabular-nums" data-design-text-token="label-sm">5,490 pts</p>
+        </div>
+
+        <!-- 3rd Place -->
+        <div class="flex flex-col items-center text-center gap-1">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrh75ynfIc6O7SRFg6eG8H80HoFo0KAHOH9Jk8EoxkeGrBUcBSTGhLTu0-2baiKrW3a8YWEakMw3KKx07LxD95F2xQurSAB5fyqstmNeWlXwQk3lLTF4WTgbLOeESc105xRi--FpfZFyXbkmAaVCZw3s8pZO8IDEkt1rgYTEbw3pQXe5IezHa1wbZiIcw6zxT3XF9ZCPRRQTIoiBlbPLhZW1-r-lih-HcyPP6Hqho8vUb3cA" alt="Leo Vance" class="w-14 h-14 rounded-full border-4 border-emerald-green object-cover">
+            <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-emerald-green text-on-emerald-green font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#3</span>
+          </div>
+          <p class="font-title text-label-lg text-on-deep-navy truncate w-full mt-1" data-design-text-token="label-lg">Leo Vance</p>
+          <p class="font-mono text-label-sm text-light-primary-container tabular-nums" data-design-text-token="label-sm">4,310 pts</p>
+        </div>
+      </section>
+
+      <!-- Ranked Players List -->
+      <section class="flex flex-col gap-gutter-xs">
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex items-center justify-between shadow-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 text-center font-headline text-title-md text-light-on-surface-variant tabular-nums" data-design-text-token="title-md">4</span>
+            <div class="w-10 h-10 rounded-full bg-vibrant-red-tint text-vibrant-red-deep flex items-center justify-center font-headline text-title-md" data-design-text-token="title-md">RK</div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rohan Kapoor</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">214 Wins • 64% Rate</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-md text-royal-blue tabular-nums" data-design-text-token="mono-md">3,980</span>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex items-center justify-between shadow-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 text-center font-headline text-title-md text-light-on-surface-variant tabular-nums" data-design-text-token="title-md">5</span>
+            <div class="w-10 h-10 rounded-full bg-emerald-green-tint text-emerald-green-deep flex items-center justify-center font-headline text-title-md" data-design-text-token="title-md">SL</div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sofia Laurent</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">189 Wins • 59% Rate</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-md text-royal-blue tabular-nums" data-design-text-token="mono-md">3,740</span>
+        </article>
+
+        <!-- Your Pinned Rank -->
+        <article class="rounded-lg bg-light-primary-container border-2 border-light-primary p-3 flex items-center justify-between shadow-md mt-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 text-center font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">18</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArTgWCZbiFRvtiot5VNetgld46gblNWavXdJAMPrTcaYw8J9FzAXtTQUhRQb9EQlx6RtbzaTX4wILVWUG9XlMBauY7X6tS-O1LO0UFNlfam4Gux5wuvgiqlhcPosuYmgBsx3Lu1KHCOROkwUvohcZgkG49QHEihpjkEjKRtCawGpFLInO_9lNIpyHRXqCKgdlPhjpwx9F-pC5FRXAY84GNHwRJOFP5t0GrJ8VDPTv5VngrH6s" alt="Alex King" class="w-10 h-10 rounded-full border-2 border-royal-blue object-cover">
+            <div>
+              <h3 class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Alex King (You)</h3>
+              <p class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">92 Wins • 62.2% Rate</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">1,420</span>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-2 grid grid-cols-5 items-center z-30 shadow-lg">
+      <a href="#home" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#play" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">casino</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Play</span>
+      </a>
+      <a href="#friends" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Friends</span>
+      </a>
+      <a href="#leaderboard" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-light-primary-container text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">leaderboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ranks</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

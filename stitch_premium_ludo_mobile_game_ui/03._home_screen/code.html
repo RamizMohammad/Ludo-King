@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Home Screen — Ludo Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#356AE6',
+        'on-royal-blue': '#FFFFFF',
+        'royal-blue-tint': '#EEF0FF',
+        'royal-blue-deep': '#003EA6',
+        'vibrant-red': '#F04452',
+        'on-vibrant-red': '#410008',
+        'vibrant-red-tint': '#FFEDEC',
+        'vibrant-red-deep': '#BA1830',
+        'sunshine-yellow': '#FFCA42',
+        'on-sunshine-yellow': '#251A00',
+        'sunshine-yellow-tint': '#FFEFD2',
+        'sunshine-yellow-deep': '#775A00',
+        'emerald-green': '#22B879',
+        'on-emerald-green': '#002111',
+        'emerald-green-tint': '#C0FFD7',
+        'emerald-green-deep': '#006D44',
+        'deep-navy': '#171D35',
+        'on-deep-navy': '#FFFFFF',
+        'app-bg': '#F5F6FC',
+        'light-primary': '#1555D1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE1FF',
+        'light-on-primary-container': '#00174A',
+        'light-secondary': '#BA1830',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD9',
+        'light-on-secondary-container': '#410008',
+        'light-tertiary': '#967200',
+        'light-on-tertiary': '#070707',
+        'light-tertiary-container': '#FFDF9A',
+        'light-on-tertiary-container': '#251A00',
+        'light-success': '#006D44',
+        'light-on-success': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#F5F6FC',
+        'light-on-surface': '#171D35',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF0FF',
+        'light-surface-container': '#E6E9F8',
+        'light-surface-container-high': '#DDE1FF',
+        'light-on-surface-variant': '#434654',
+        'light-outline': '#737685',
+        'light-outline-variant': '#C3C6D6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '220ms',
+        'dice-roll': '360ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+        'dice-roll': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'dice-roll': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Player Header -->
+    <header class="px-gutter-md pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm bg-light-surface sticky top-0 z-20">
+      <!-- Player Avatar + Level + XP -->
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="relative shrink-0">
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="w-12 h-12 rounded-full border-2 border-royal-blue bg-light-primary-container overflow-hidden shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXMGHBum8dZYOEQ3-hnlwN1WR3lQfEwPV-DmISwW3eCBs2rv3khbTQ4f7D6OrHNeZ9kYxyiOIRHszUcI1uvj52aKwbRFC9vtaXFMzNzzo6EfYvuXOAdDsnFfDJr_MI9fhnOyhO6RDFjZvvDrZ_nIl77Bd1w94K9kV632UiolxapjAmnj9RQj6o4j4ziIzvSRgRzXzoQ3n2zsgfgbalYZKa-1GK7VQ3l--B1mfTOKEnEh_5DuQ" alt="Alex King" class="w-full h-full object-cover">
+          </div>
+          <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-deep-navy text-on-deep-navy font-label text-label-sm tabular-nums border border-light-surface-container-lowest" data-design-text-token="label-sm">
+            14
+          </span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Alex King</span>
+          <div class="flex items-center gap-1.5">
+            <div class="w-20 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full w-4/5 rounded-full bg-emerald-green"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">81% XP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coin Balance + Notifications + Settings -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-sunshine-yellow-tint border border-sunshine-yellow shadow-sm">
+          <span class="material-symbols-outlined text-sunshine-yellow-deep text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono text-mono-md text-on-sunshine-yellow tabular-nums" data-design-text-token="mono-md">12,450</span>
+        </div>
+
+        <button type="button" aria-label="Notifications" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </button>
+
+        <button type="button" aria-label="Settings" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-lg pt-gutter-xs">
+
+      <!-- Hero Card: Ready to Play? -->
+      <section class="rounded-xl bg-gradient-to-br from-royal-blue to-royal-blue-deep text-on-royal-blue p-gutter-md shadow-lg border-b-4 border-deep-navy relative overflow-hidden">
+        <div class="grid grid-cols-12 gap-gutter-sm items-center">
+          <div class="col-span-7 flex flex-col gap-gutter-sm z-10">
+            <span class="inline-flex w-fit items-center gap-1 px-2.5 py-0.5 rounded-full bg-sunshine-yellow text-on-sunshine-yellow font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+              2,418 ONLINE
+            </span>
+            <h1 class="font-headline text-headline-lg-mobile text-on-royal-blue leading-tight" data-design-text-token="headline-lg-mobile">
+              Ready to Play?
+            </h1>
+            <p class="font-body text-body-md text-light-primary-container" data-design-text-token="body-md">
+              Jump into a live 4-player match now.
+            </p>
+            <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="mt-1 inline-flex w-fit items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-md bg-sunshine-yellow text-on-sunshine-yellow border-b-4 border-sunshine-yellow-deep font-label text-label-lg shadow-md active:translate-y-0.5 transition-transform duration-press ease-press">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">PLAY NOW</span>
+            </button>
+          </div>
+          <div class="col-span-5 flex justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCY-K6x9CSQHHiitPF0dWn3HPJwA-CbkDaBoUMXTCmdDV0ao4gtZZawVo-n2Wu8i3jkKR0qVlI21ZsZmfkd1dLZCoc2cMAbQXthxCBpBd-k3AMhY63RPe0iqiJQxaEcnV48pzUXJ9a2xHhc8ofr09hDzZ2tVNY6Hw_apuW4dQvl1hJihH4qWRyvgj8k0TtR3OOwMyTouz3lsTZ4sFAnm5K8kHHyW6BmCmOT1uMTJIXWJTWkyGEeUFSFvg" alt="Illustrated Ludo board and dice" class="w-full h-36 object-cover rounded-lg border-2 border-light-surface-container-lowest/40 shadow-md">
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Mode Selection (6 Modes) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Game Modes</h2>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">6 Available</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- Quick Play -->
+          <a href="#quick-play" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant border-b-4 p-gutter-md shadow-sm flex items-center gap-gutter-sm hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform">
+            <div class="w-11 h-11 rounded-md bg-sunshine-yellow-tint text-sunshine-yellow-deep flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Quick Play</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fast 5m match</p>
+            </div>
+          </a>
+
+          <!-- Play with Friends -->
+          <a href="#friends" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant border-b-4 p-gutter-md shadow-sm flex items-center gap-gutter-sm hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform">
+            <div class="w-11 h-11 rounded-md bg-vibrant-red-tint text-vibrant-red-deep flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">With Friends</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Invite squad</p>
+            </div>
+          </a>
+
+          <!-- Online Multiplayer -->
+          <a href="#online" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant border-b-4 p-gutter-md shadow-sm flex items-center gap-gutter-sm hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform">
+            <div class="w-11 h-11 rounded-md bg-royal-blue-tint text-royal-blue flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">public</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Online 1v3</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Global tables</p>
+            </div>
+          </a>
+
+          <!-- Computer Mode -->
+          <a href="#computer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant border-b-4 p-gutter-md shadow-sm flex items-center gap-gutter-sm hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform">
+            <div class="w-11 h-11 rounded-md bg-emerald-green-tint text-emerald-green-deep flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Computer</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Practice bots</p>
+            </div>
+          </a>
+
+          <!-- Local Multiplayer -->
+          <a href="#local" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant border-b-4 p-gutter-md shadow-sm flex items-center gap-gutter-sm hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform">
+            <div class="w-11 h-11 rounded-md bg-light-surface-container text-deep-navy flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smartphone</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Pass &amp; Play</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Local device</p>
+            </div>
+          </a>
+
+          <!-- Private Room -->
+          <a href="#private" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant border-b-4 p-gutter-md shadow-sm flex items-center gap-gutter-sm hover:bg-light-surface-container-low active:translate-y-0.5 transition-transform">
+            <div class="w-11 h-11 rounded-md bg-sunshine-yellow-tint text-sunshine-yellow-deep flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">vpn_key</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Private Room</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Enter code</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Daily Rewards & Daily Challenges Row -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-sunshine-yellow-tint rounded-lg border border-sunshine-yellow p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-sunshine-yellow-deep text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">redeem</span>
+            <span class="px-2 py-0.5 rounded-full bg-sunshine-yellow text-on-sunshine-yellow font-label text-label-sm" data-design-text-token="label-sm">Day 5</span>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-sunshine-yellow" data-design-text-token="title-md">Daily Reward</h3>
+            <p class="font-label text-label-sm text-sunshine-yellow-deep" data-design-text-token="label-sm">Claim +500 Coins</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-emerald-green-tint rounded-lg border border-emerald-green p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-emerald-green-deep text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-green text-on-emerald-green font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1 / 2</span>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-emerald-green" data-design-text-token="title-md">Daily Quest</h3>
+            <p class="font-label text-label-sm text-emerald-green-deep" data-design-text-token="label-sm">Win 2 Classic games</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Featured Tournament -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Featured Tournament</h2>
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-deep-navy text-on-deep-navy rounded-lg p-gutter-md shadow-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-12 h-12 rounded-md bg-sunshine-yellow text-on-sunshine-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-on-deep-navy truncate" data-design-text-token="title-md">Weekend Royal Cup</h3>
+              <p class="font-label text-label-sm text-sunshine-yellow tabular-nums" data-design-text-token="label-sm">25,000 Coins Pool • 45m left</p>
+            </div>
+          </div>
+          <button type="button" class="px-gutter-md py-2 rounded-md bg-emerald-green text-on-emerald-green border-b-4 border-emerald-green-deep font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+            Join
+          </button>
+        </article>
+      </section>
+
+      <!-- Leaderboard Preview & Recent Achievement -->
+      <section class="grid grid-cols-1 gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-title-md tabular-nums" data-design-text-token="title-md">
+              #18
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Weekly Leaderboard</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Top 3% • 1,420 pts</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-vibrant-red-tint text-vibrant-red-deep flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">military_tech</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Achievement: Hat-Trick</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Captured 3 tokens in one match</p>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">New</span>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-2 grid grid-cols-5 items-center z-30 shadow-lg">
+      <a href="#home" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-md bg-light-primary-container text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#play" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">casino</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Play</span>
+      </a>
+      <a href="#friends" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Friends</span>
+      </a>
+      <a href="#leaderboard" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ranks</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center gap-0.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
