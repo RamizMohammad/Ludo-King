@@ -13,6 +13,7 @@ curl http://127.0.0.1:8013/health
 ```
 
 The API listens on port `8013` and joins the external `proxy_network` Docker network so your reverse proxy can reach it. `nginx.example.conf` shows a site block; the `/ws/` location needs the `Upgrade` headers or live matches won't connect.
+Set `DATABASE_URL` to your PostgreSQL connection string (for example, `postgresql://user:password@host:5432/ludo`); the app uses the asyncpg driver for standard PostgreSQL URLs.
 
 Tables are created on first start. API docs are at `/docs`.
 
