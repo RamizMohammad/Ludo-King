@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    image: ludo-backend:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env}
+    ports:
+      - "127.0.0.1:${API_PORT:-8013}:8013"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8013/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - proxy_network
+
+networks:
+  proxy_network:
+    external: true

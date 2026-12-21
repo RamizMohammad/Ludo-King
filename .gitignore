@@ -1,0 +1,3 @@
+tests/
+.env
+requirements-dev.txt
